@@ -3,7 +3,7 @@ name: mikrotik-router-testing
 hosts:
   - name: client
     base_box:
-      image: Ubuntu-Apache-WebServer
+      image: Ubuntu-Apache-WebServer-v1.1
       mgmt_user: ubuntu
     flavor: mcte.webdashboard
     hidden: false
