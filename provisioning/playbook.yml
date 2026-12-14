@@ -1,0 +1,19 @@
+---
+- name: Allow MikroTik Syslog connectivity
+  hosts: man
+  become: true
+  gather_facts: false
+
+  vars:
+    wazuh_manager_address: "10.10.1.17"
+
+  tasks:
+    - name: Allow Syslog forwarding
+      ansible.builtin.iptables:
+        chain: FORWARD
+        destination: "{{ wazuh_manager_address }}/32"
+        protocol: udp
+        destination_port: "514"
+        jump: ACCEPT
+        action: insert
+        rule_num: 1
