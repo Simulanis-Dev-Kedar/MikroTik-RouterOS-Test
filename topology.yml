@@ -11,7 +11,7 @@ hosts:
 routers:
   - name: mikrotik
     base_box:
-      image: MikroTik-Virtual-Router-v1.0
+      image: MikroTik-Virtual-Router-v1.1
       mgmt_user: admin
     flavor: standard.small
     hidden: false
@@ -34,6 +34,7 @@ groups:
   - name: mcterouters
     nodes:
       - mikrotik
+
   - name: mctevms
     nodes:
       - client
