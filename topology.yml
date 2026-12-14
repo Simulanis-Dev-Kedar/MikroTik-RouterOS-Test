@@ -1,0 +1,39 @@
+name: mikrotik-router-testing
+
+hosts:
+  - name: client
+    base_box:
+      image: Ubuntu-Apache-WebServer
+      mgmt_user: ubuntu
+    flavor: mcte.webdashboard
+    hidden: false
+
+routers:
+  - name: mikrotik
+    base_box:
+      image: MikroTik-Virtual-Router-v1.0
+      mgmt_user: admin
+    flavor: standard.small
+    hidden: false
+
+networks:
+  - name: lan
+    cidr: 10.50.20.0/24
+
+net_mappings:
+  - host: client
+    network: lan
+    ip: 10.50.20.10
+
+router_mappings:
+  - router: mikrotik
+    network: lan
+    ip: 10.50.20.1
+
+groups:
+  - name: mcterouters
+    nodes:
+      - mikrotik
+  - name: mctevms
+    nodes:
+      - client
